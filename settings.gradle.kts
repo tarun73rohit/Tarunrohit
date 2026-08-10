@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "AI Tools Studio"
+rootProject.name = "DIGUU AI"
 
 include(":app")

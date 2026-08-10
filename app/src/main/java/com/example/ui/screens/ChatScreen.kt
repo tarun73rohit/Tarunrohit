@@ -82,7 +82,7 @@ fun ChatScreen(
                         }
                         Column {
                             Text(
-                                text = "Gemini Assistant",
+                                text = "DIGUU Voice Assistant",
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                             )
                             Text(
@@ -96,7 +96,7 @@ fun ChatScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Surface(
                             shape = CircleShape,
-                            color = if (apiKeyConfigured) Color(0xFFE8F5E9) else Color(0xFFFFEBEE)
+                            color = if (apiKeyConfigured) Color(0xFF132A1C) else Color(0xFF3B1214)
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -106,13 +106,13 @@ fun ChatScreen(
                                     modifier = Modifier
                                         .size(6.dp)
                                         .clip(CircleShape)
-                                        .background(if (apiKeyConfigured) Color(0xFF4CAF50) else Color(0xFFE53935))
+                                        .background(if (apiKeyConfigured) Color(0xFF10B981) else Color(0xFFEF4444))
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = if (apiKeyConfigured) "Key Active" else "Key Unset",
+                                    text = if (apiKeyConfigured) "Key Active" else "Env Fallback",
                                     fontSize = 11.sp,
-                                    color = if (apiKeyConfigured) Color(0xFF2E7D32) else Color(0xFFC62828),
+                                    color = if (apiKeyConfigured) Color(0xFF10B981) else Color(0xFFFCA5A5),
                                     fontWeight = FontWeight.Bold
                                 )
                             }
@@ -132,7 +132,37 @@ fun ChatScreen(
             // Voice Wave Visualizer Animation at top of Chat
             VoiceWaveVisualizer(isGenerating = isGenerating)
 
-            Divider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+            // Language Prompt Chips
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val languages = listOf("Hinglish", "Hindi", "Gujarati", "Eng")
+                languages.forEach { lang ->
+                    AssistChip(
+                        onClick = {
+                            inputText = "[$lang Prompt]: $inputText"
+                        },
+                        label = { Text(lang, fontSize = 11.sp) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Translate,
+                                contentDescription = null,
+                                modifier = Modifier.size(12.dp)
+                            )
+                        },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            labelColor = MaterialTheme.colorScheme.onSurface
+                        )
+                    )
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
             // Message List
             LazyColumn(
@@ -150,29 +180,60 @@ fun ChatScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 40.dp),
+                                .padding(vertical = 24.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.ChatBubbleOutline,
+                                    imageVector = Icons.Default.Favorite,
                                     contentDescription = null,
-                                    modifier = Modifier.size(48.dp),
-                                    tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
+                                    modifier = Modifier.size(44.dp),
+                                    tint = com.example.ui.theme.NeonPink
                                 )
                                 Text(
-                                    text = "Start a Conversation",
-                                    style = MaterialTheme.typography.titleMedium,
+                                    text = "Hii Tarun 💕",
+                                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Ask Gemini anything or launch one of the 80+ Home tools!",
+                                    text = "I'm your DIGUU AI Bestie & JARVIS Assistant. Say 'Hey Diguu' or tap a quick chip below!",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
+
+                                Spacer(modifier = Modifier.height(6.dp))
+
+                                // Quick Action Chips
+                                val quickChips = listOf(
+                                    "Hii Jaan 💕",
+                                    "Aaj ka weather kaisa hai?",
+                                    "Suggest 5 Reels ideas",
+                                    "Plan my day in Hinglish"
+                                )
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    quickChips.chunked(2).forEach { rowChips ->
+                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            rowChips.forEach { chipText ->
+                                                SuggestionChip(
+                                                    onClick = { onSendMessage(chipText) },
+                                                    label = { Text(chipText, fontSize = 11.sp) },
+                                                    colors = SuggestionChipDefaults.suggestionChipColors(
+                                                        containerColor = com.example.ui.theme.DarkCard,
+                                                        labelColor = com.example.ui.theme.NeonCyan
+                                                    ),
+                                                    border = androidx.compose.foundation.BorderStroke(1.dp, com.example.ui.theme.OutlineBorder)
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

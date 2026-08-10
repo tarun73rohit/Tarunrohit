@@ -1,6 +1,6 @@
 {
-  "name": "AI Tools Studio",
-  "description": "80+ AI tools organized in collapsible accordion cards, real-time Gemini chat with voice wave visualizer, and customizable API key resolution.",
+  "name": "DIGUU AI",
+  "description": "DIGUU AI - Voice Assistant, 80+ Productivity Tools, AI Routines, Creativity Suite, and WhatsApp Auto-Reply.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

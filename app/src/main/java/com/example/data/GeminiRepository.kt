@@ -134,8 +134,14 @@ class GeminiRepository(private val context: Context) {
                     val msg = err.optString("message", "")
                     val status = err.optString("status", "")
                     val code = err.optInt("code", statusCode)
+                    if (code == 401 || status == "UNAUTHENTICATED") {
+                        return "API Key Error (401): The active Gemini API key is invalid or unauthorized. Please set a valid Gemini API key in the Profile tab."
+                    }
                     return "HTTP $code [$status]: $msg"
                 }
+            }
+            if (statusCode == 401) {
+                return "API Key Error (401): Unauthorized request. Please verify or update your Gemini API key in the Profile tab."
             }
             "HTTP $statusCode: ${responseBody.ifBlank { "Request failed without error message body." }}"
         } catch (e: Exception) {

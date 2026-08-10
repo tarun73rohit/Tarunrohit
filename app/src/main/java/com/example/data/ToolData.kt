@@ -21,6 +21,107 @@ data class ToolCategory(
 object ToolData {
     val categories: List<ToolCategory> = listOf(
         ToolCategory(
+            id = "quick_actions",
+            name = "Quick Actions",
+            iconName = "FlashOn",
+            description = "Instant system actions: Alarm, Weather, Call, Notes & Camera",
+            tools = listOf(
+                AiTool(
+                    id = "qa_alarm",
+                    title = "Set Smart Alarm & Reminder",
+                    description = "Sets intelligent natural-language reminders and alarm schedules.",
+                    category = "Quick Actions",
+                    promptTemplate = "Set an intelligent alarm and reminder schedule for: {input}"
+                ),
+                AiTool(
+                    id = "qa_weather",
+                    title = "Live Weather & Climate AI",
+                    description = "Provides live weather forecast, rain risk, and clothing advice.",
+                    category = "Quick Actions",
+                    promptTemplate = "Give live weather report, temperature forecast (e.g. 32°C), and outfit suggestion for: {input}"
+                ),
+                AiTool(
+                    id = "qa_call",
+                    title = "Quick Voice Call Assistant",
+                    description = "Drafts call agendas, voice mail notes, and phone call scripts.",
+                    category = "Quick Actions",
+                    promptTemplate = "Draft a crisp phone call script and talking points for calling: {input}"
+                ),
+                AiTool(
+                    id = "qa_notes",
+                    title = "Instant Notes & Speech-to-Text",
+                    description = "Captures fast voice/text thoughts into formatted structured notes.",
+                    category = "Quick Actions",
+                    promptTemplate = "Format these raw thoughts into clean bullet notes with action items:\n\n{input}"
+                ),
+                AiTool(
+                    id = "qa_camera",
+                    title = "AI Vision & OCR Scanner",
+                    description = "Analyzes photo context, extracts document text, and translates signboards.",
+                    category = "Quick Actions",
+                    promptTemplate = "Perform AI OCR analysis and document summary for: {input}"
+                )
+            )
+        ),
+        ToolCategory(
+            id = "jarvis_control",
+            name = "JARVIS System Control",
+            iconName = "Security",
+            description = "Device Info, Battery Health, Storage Cleaner & Network Diagnostics",
+            tools = listOf(
+                AiTool(
+                    id = "jc_device",
+                    title = "Device Health & System Info",
+                    description = "Monitors CPU usage, RAM utilization, and system hardware status.",
+                    category = "JARVIS System Control",
+                    promptTemplate = "Analyze device system specs, RAM usage, and performance optimization for: {input}"
+                ),
+                AiTool(
+                    id = "jc_battery",
+                    title = "Battery Health Saver",
+                    description = "Provides AI power-saving strategies and battery lifecycle advice.",
+                    category = "JARVIS System Control",
+                    promptTemplate = "Suggest aggressive battery saving and thermal management steps for: {input}"
+                ),
+                AiTool(
+                    id = "jc_storage",
+                    title = "Storage Cleaner & Junk Scanner",
+                    description = "Identifies duplicate files, cached media, and large temporary files.",
+                    category = "JARVIS System Control",
+                    promptTemplate = "Provide storage cleaning recommendations and cache removal strategy for: {input}"
+                ),
+                AiTool(
+                    id = "jc_network",
+                    title = "Network Speed & Ping Optimizer",
+                    description = "Diagnoses Wi-Fi/cellular connection latency and DNS speeds.",
+                    category = "JARVIS System Control",
+                    promptTemplate = "Analyze network latency, DNS speed, and connection troubleshooting for: {input}"
+                )
+            )
+        ),
+        ToolCategory(
+            id = "smart_automation",
+            name = "Smart Automation",
+            iconName = "SmartToy",
+            description = "WhatsApp AI Auto-Reply Agent & System Notification Reader",
+            tools = listOf(
+                AiTool(
+                    id = "sa_whatsapp",
+                    title = "WhatsApp AI Auto-Reply Agent",
+                    description = "Generates automatic polite responses in Hindi, Gujarati, or Hinglish.",
+                    category = "Smart Automation",
+                    promptTemplate = "Act as WhatsApp Auto-Reply Agent. Draft 3 friendly, polite response options in Hinglish for message:\n\n{input}"
+                ),
+                AiTool(
+                    id = "sa_notifications",
+                    title = "Notification Reader & Summarizer",
+                    description = "Summarizes incoming app notifications and highlights urgent alerts.",
+                    category = "Smart Automation",
+                    promptTemplate = "Summarize these incoming notifications and highlight urgent actionable messages:\n\n{input}"
+                )
+            )
+        ),
+        ToolCategory(
             id = "code",
             name = "Code & Developer Tools",
             iconName = "Code",
