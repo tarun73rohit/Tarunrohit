@@ -1,0 +1,6 @@
+{
+  "name": "AI Tools Studio",
+  "description": "80+ AI tools organized in collapsible accordion cards, real-time Gemini chat with voice wave visualizer, and customizable API key resolution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
